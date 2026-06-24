@@ -49,6 +49,9 @@ python train.py
 # 3. Evaluate best checkpoint
 python evaluate.py
 
+#to train for 100 epochs
+python train.py --epochs 100
+
 # 4. Visualise predictions
 python evaluate.py --show-predictions
 ```
@@ -110,24 +113,3 @@ Default pipeline for training:
 Optional extras: `--random-erasing` (Cutout-style occlusion robustness).
 
 ---
-
-## Training details
-
-| Hyperparameter | Default |
-|----------------|---------|
-| Optimiser | Adam |
-| Learning rate | 1e-3 |
-| Weight decay | 1e-4 |
-| LR schedule | CosineAnnealingLR (η_min=1e-5) |
-| Loss | CrossEntropyLoss (label_smoothing=0.1) |
-| Batch size | 128 |
-| Early stopping | patience=15 |
-
----
-
-## Extending this project
-
-- **Deeper model**: swap `CIFAR10Net` for a ResNet-18 from `torchvision.models`
-- **Better aug**: add `AutoAugment(policy=AutoAugmentPolicy.CIFAR10)`
-- **Cosine warmup**: replace `CosineAnnealingLR` with `OneCycleLR`
-- **Per-class metrics**: use `torchmetrics.Accuracy(average='none', num_classes=10)`
