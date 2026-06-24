@@ -1,0 +1,17 @@
+# Virtual environment
+cifar10_venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Training outputs
+checkpoints/
+outputs/
+
+# Dataset
+data/
+
+# Mac
+.DS_Store
